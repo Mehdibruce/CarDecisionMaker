@@ -83,8 +83,12 @@ for yr,date,n,src in [(2020,'2020-11-23',20368,'https://www.corvetteblogger.com/
 for yr,date,vals,src in [(2020,'2022-02-01',[13600,3808,43292,2560,3617,1325], 'https://pressroom.lexus.com/?generate_pdf=63682'),(2021,'2022-02-01',[21998,2987,45406,76,3739,2782],'https://pressroom.lexus.com/?generate_pdf=63682'),(2023,'2025-02-01',[22521,1752,39117,None,2234,1761],'https://www.autoevolution.com/pdf/news_attachements/most-toyota-gr-supras-delivered-in-the-us-in-2024-were-manuals-245043.pdf'),(2024,'2025-02-01',[18946,1854,43156,None,2163,1464],'https://www.autoevolution.com/pdf/news_attachements/most-toyota-gr-supras-delivered-in-the-us-in-2024-were-manuals-245043.pdf')]:
  for family,n in zip(['IS','RC','ES','GS','LS','LC 500'],vals):
   if n is not None:retail.append(['Lexus / '+family,yr,date,n,'US calendar-year nameplate sales',src])
+# BMW official US annual nameplate sales; not 840i production.
+for yr,n in [(2024,5345),(2025,4029)]:
+ retail.append(['BMW / 8 Series',yr,'2026-01-05',n,'US calendar-year nameplate sales, all variants','https://www.press.bmwgroup.com/usa/article/attachment/T0454803EN_US/642131'])
 # Event type and source date; restrict trims/generations where needed. Event unknown is not proof of continued production.
 events=[
+ ['BMW / 8 Series',2018,2026,'*','2025-12-18','2026-04-30','model','https://www.bmwblog.com/2025/12/18/bmw-8-series-production-ends/','',''],
  ['Honda / S2000',1999,2009,'*','2009-01-27','2009-06-30','model','https://global.honda/en/newsroom/news/2009/4090127eng.html','',''],
  ['Mazda / RX-8',2003,2012,'*','2011-10-07','2012-06-30','model','https://newsroom.mazda.com/en/publicity/release/2011/201110/111007a.html','',''],
  ['Mitsubishi / Lancer Evolution',1992,2015,'*','2015-04-17','2015-12-31','model','https://www.motortrend.com/news/mitsubishi-reveals-japan-only-lancer-evolution-x-final-edition','',''],
@@ -180,14 +184,17 @@ def export(r):
  elif isinstance(reg,GradientBoostingRegressor):m.update(kind='boost',base=float(reg.init_.constant_[0,0]),rate=reg.learning_rate,trees=[tree(t.tree_) for t in reg.estimators_.ravel()])
  else:m.update(kind='forest',trees=[tree(t.tree_) for t in reg.estimators_])
  return {'selection':r,'model':m,'residual_quantiles':intervals},prod
-profiles=[('2019 Lexus LC 500','Lexus / LC 500','5.0L V8','LC 500','Coupe',2019,82000),('2023 Lexus IS 500','Lexus / IS','5.0L V8','IS 500','Sedan',2023,62000),('2026 Lexus IS 350 F Sport','Lexus / IS','3.5L V6','IS 350','Sedan',2026,48000),('2022 Porsche 718 Cayman S','Porsche / 718 Cayman','2.5L Turbocharged Flat-4','S','Coupe',2022,77000),('2022 Chevrolet Corvette C8','Chevrolet / C8 Corvette','6.2L V8','Stingray','Coupe',2022,60000)]
+profiles=[('2019 Lexus LC 500','Lexus / LC 500','5.0L V8','LC 500','Coupe',2019,82000),('2023 Lexus IS 500','Lexus / IS','5.0L V8','IS 500','Sedan',2023,62000),('2026 Lexus IS 350 F Sport','Lexus / IS','3.5L V6','IS 350','Sedan',2026,48000),('2022 Porsche 718 Cayman S','Porsche / 718 Cayman','2.5L Turbocharged Flat-4','S','Coupe',2022,77000),('2022 Chevrolet Corvette C8','Chevrolet / C8 Corvette','6.2L V8','Stingray','Coupe',2022,60000),('2024 BMW 840i GC','BMW / 8 Series','3.0L Turbocharged I6','unclassified','Sedan',2024,55000)]
 profiles_out={};fixtures=[]
 for name,f,engname,tr,b,y,price in profiles:
  l,cy,la,asp=eng(engname);fil=(d.family==f)&(d.liters==l)&(d.cylinders==cy)&(d.layout==la)&(d.aspiration==asp)&(d.trim==tr)&(d.edition==0)
  recent=d[d.period.between(7,8)];count=int((fil&d.period.between(7,8)).sum());fc=int((recent.family==f).sum());latest=int(d[d.family==f].year.max())
  matched=q[(q.family==f)&(q.liters==l)&(q.cylinders==cy)&(q.trim==tr)&(q.aspiration==asp)&(q.edition==0)]
  x={'liters':l,'cylinders':cy,'layout':la,'aspiration':asp,'trim':tr,'edition':0,'log_count':math.log1p(count),'auction_share':count/fc if fc else 0,'latest_gap':max(0,2026-latest)}
- meta,evidence=metadata(f,y,tr,'2026-12-18');x.update(meta);x.update(history_features(f,f.split(' / ')[0],y,b,'A',8));profiles_out[name]={'evidence':evidence,'features':x,'sales':int(fil.sum()),'recent_sales':count,'family_recent':fc,'latest_year':latest,'pairs':{str(h):int((matched.horizon==h).sum()) for h in (1,2,3)},'same_year_sales':int((fil&(d.year==y)&(d.body==b)&(d.trans=='A')).sum())}
+ meta,evidence=metadata(f,y,tr,'2026-12-18');x.update(meta);x.update(history_features(f,f.split(' / ')[0],y,b,'A',8));
+ if name=='2024 BMW 840i GC':
+  x.update(family_momentum=0,family_momentum_known=0) # no generation-specific validated momentum; old E31 is not a comparable
+ profiles_out[name]={'evidence':evidence,'features':x,'sales':int(fil.sum()),'recent_sales':count,'family_recent':fc,'latest_year':latest,'pairs':{str(h):int((matched.horizon==h).sum()) for h in (1,2,3)},'same_year_sales':int((fil&(d.year==y)&(d.body==b)&(d.trans=='A')).sum())}
  for h in (1,2,3):fixtures.append((name,{**x,'log_age':math.log1p(2027-y),'log_miles':math.log1p(3),'delta_miles':math.log1p((30000+15000*h)/10000)-math.log1p(3),'log_price':math.log(price),'horizon':h,'make':f.split(' / ')[0],'family':f,'body':b,'trans':'A'}))
 rich_meta,richfit=export(rich);family_meta,famfit=export(family);full_meta,fullfit=export(full_candidate)
 for meta,model in [(rich_meta,richfit),(family_meta,famfit),(full_meta,fullfit)]:meta['fixtures']=[{'name':name,'features':x,'prediction':float(v)} for (name,x),v in zip(fixtures,model.predict(pd.DataFrame([x for _,x in fixtures])))]
