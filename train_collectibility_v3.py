@@ -105,7 +105,7 @@ def export(r):
  elif isinstance(reg,GradientBoostingRegressor):m.update(kind='boost',base=float(reg.init_.constant_[0,0]),rate=reg.learning_rate,trees=[tree(t.tree_) for t in reg.estimators_.ravel()])
  else:m.update(kind='forest',trees=[tree(t.tree_) for t in reg.estimators_])
  return {'selection':r,'model':m,'residual_quantiles':intervals},prod
-profiles=[('2019 Lexus LC 500','Lexus / LC 500','5.0L V8','LC 500','Coupe',2019,82000),('2023 Lexus IS 500','Lexus / IS','5.0L V8','IS 500','Sedan',2023,62000),('2026 Lexus IS 350 F Sport','Lexus / IS','3.5L V6','IS 350','Sedan',2026,48000),('2022 Porsche 718 Cayman S','Porsche / 718 Cayman','2.5L Turbocharged Flat-4','S','Coupe',2022,77000),('2022 Chevrolet Corvette C8','Chevrolet / C8 Corvette','6.2L V8','Stingray','Coupe',2022,60000)]
+profiles=[('2019 Lexus LC 500','Lexus / LC 500','5.0L V8','LC 500','Coupe',2019,82000),('2023 Lexus IS 500','Lexus / IS','5.0L V8','IS 500','Sedan',2023,62000),('2026 Lexus IS 350 F Sport','Lexus / IS','3.5L V6','IS 350','Sedan',2026,48000),('2022 Porsche 718 Cayman S','Porsche / 718 Cayman','2.5L Turbocharged Flat-4','S','Coupe',2022,77000),('2022 Chevrolet Corvette C8','Chevrolet / C8 Corvette','6.2L V8','Stingray','Coupe',2022,60000),('2024 BMW 840i GC','BMW / 8 Series','3.0L Turbocharged I6','unclassified','Sedan',2024,55000)]
 profiles_out={};fixtures=[]
 for name,f,engname,tr,b,y,price in profiles:
  l,cy,la,asp=eng(engname);fil=(d.family==f)&(d.liters==l)&(d.cylinders==cy)&(d.layout==la)&(d.aspiration==asp)&(d.trim==tr)&(d.edition==0)
