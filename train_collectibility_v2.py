@@ -132,7 +132,8 @@ out={'source_counts':{'CB':len(cb),'RM':len(rm),'RM_raw':raw_rm},
      'train_n':len(train),'validation_n':len(val),'test_n':len(test),'test_baseline':zero,
      'baseline_by_h':by_h(test,np.zeros(len(test))),'validation_baseline':result(val,np.zeros(len(val))),
      'selected':{'model':name,'data':source_set},'results':scores,'residual_quantiles':intervals,
-     'family_counts':{fam:{str(h):int(((full.family==fam)&(full.horizon==h)&(full.source=='CB')).sum()) for h in (1,2,3)} for fam in ['Lexus / LC 500','Lexus / IS']},
+     'family_counts':{fam:{str(h):int(((full.family==fam)&(full.horizon==h)&(full.source=='CB')).sum()) for h in (1,2,3)} for fam in ['Lexus / LC 500','Lexus / IS','Porsche / 718 Cayman','Chevrolet / C8 Corvette']},
+     'family_auto_counts':{fam:{str(h):int(((full.family==fam)&(full.horizon==h)&(full.source=='CB')&(full.body==body)&(full.trans=='A')).sum()) for h in (1,2,3)} for fam,body in [('Lexus / LC 500','Coupe'),('Lexus / IS','Sedan'),('Porsche / 718 Cayman','Coupe'),('Chevrolet / C8 Corvette','Coupe')]},
      'fit_n':len(full),'model':meta,'source_refs':{'CB':'bc5a81a750df20bc2ff7adb97bdfaa7ec1c2d5d1','RM':'53da40e0ae77a8fd1945323bcb2bc3de9c734114'}}
 # Prediction fixtures: validate JS against Python exact model before applying.
 fixtures=pd.DataFrame([{'log_age':np.log1p(age),'log_miles':np.log1p(m/10000),'delta_miles':np.log1p((m+15000*h)/10000)-np.log1p(m/10000),'log_price':np.log(price),'horizon':h,'has_miles':1,'source':'CB','make':'Lexus','family':family,'body':body,'trans':'A'} for age,m,price,family,body in [(8,30000,82000,'Lexus / LC 500','Coupe'),(4,30000,62000,'Lexus / IS','Sedan'),(1,30000,48000,'Lexus / IS','Sedan')] for h in (1,2,3)])
