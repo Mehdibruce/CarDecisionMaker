@@ -202,6 +202,9 @@ dialog{margin:auto;border:1px solid #35414e;border-radius:20px;padding:24px;max-
 .modelGuide p{max-width:88ch}
 @media(max-width:650px){.curveCars{display:grid;grid-template-columns:repeat(3,1fr)}.curveCars button{font-size:13px;padding:4px;gap:4px}.curveTools button{padding:5px}.curveTools{font-size:12px}}
 
+[data-credit]{display:inline-flex;flex-wrap:wrap;gap:8px 14px}
+img.featureImage[data-photo="6"],img.featureImage[data-photo="8"],img.featureImage[data-photo="20"],img.featureImage[data-photo="18"],img.featureImage[data-photo="13"],img.featureImage[data-photo="3"],img.featureImage[data-photo="21"]{object-position:50% 51%}
+
 .photoTools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0}
 .photoTools button{font:inherit;font-size:14px;border:1px solid #3b4655;border-radius:9px;padding:10px;background:#171e29;color:#c4d2df;cursor:pointer}
 .photoTools small{color:#a0afc5}
@@ -456,10 +459,11 @@ const garagePhotos={"2025 Porsche Taycan 4S Plus":[["https://hips.hearstapps.com
  ["https://www.motortrend.com/files/66106dcec0664700085ed93c/002-2024-porsche-cayenne-v6-first-test-front-three-quarters.jpg","https://www.motortrend.com/reviews/2024-porsche-cayenne-v6-first-test-review"]],
 "2021 Porsche Panamera 4":[["https://vehicle-images.carscommerce.inc/92fd-110013441/WP0AJ2A75ML121409/bc89db6f20706a1d52d126565d114827.jpg","https://www.woodhouse.com/inventory/certified-used-2021-porsche-panamera-4-awd-hatchback-wp0aj2a75ml121409/"],
  ["https://pictures.motorheads.com/IMG/jpg/202303/2021-porsche-panamer-21.jpg","https://www.motorheads.com/reviews/2021-porsche-panamera-4-ar2396/"]],
-"2024 BMW 840i GC":[["https://vehicle-images.carscommerce.inc/cf61-110006460/WBAGV2C05RCP57640/01584897c77f9700b0c5e3c26c828ab9.jpg","https://www.bmwofwesleychapel.com/inventory/certified-used-2024-bmw-8-series-840i-gran-coupe-rwd-gran-coupe-wbagv2c05rcp57640/"],
+"2024 BMW 840i GC":[["https://pictures.dealer.com/s/sonicmomentumbmw/1921/e9ac06d4d10bfacb8ea92ace7eec9048x.jpg","https://autos-xchange.com/cars/momentum-bmw-houston-wbagv2c05rcp66967"],
+ ["https://vehicle-images.carscommerce.inc/1e08-110012798/WBAGV2C03RCP95934/351d036614b0a3a9db1d2bd3d40b22fc.webp","https://www.classiccarsofpalmbeach.com/inventory/used-2024-bmw-840i-gran-coupe-rwd-4dr-car-wbagv2c03rcp95934/"],
  ["https://vehicle-images.carscommerce.inc/cda8-110004649/WBAGV2C00RCP56198/361bb64c0dbcdfc91b78f2da076d8c1c.jpg","https://www.bmwofaustin.com/inventory/certified-used-2024-bmw-8-series-840i-gran-coupe-rwd-4d-sedan-wbagv2c00rcp56198/"],
- ["https://vehicle-images.carscommerce.inc/2f7b-110006460/WBAGV2C05RCP57640/aa09a9ef03bb2c7942d920810c3df9b8.jpg","https://www.bmwofwesleychapel.com/inventory/certified-used-2024-bmw-8-series-840i-gran-coupe-rwd-gran-coupe-wbagv2c05rcp57640/"],
- ["https://vehicle-images.carscommerce.inc/ed9d-110004649/WBAGV2C00RCP56198/d1663cd71a77e52002034214a4491857.jpg","https://www.bmwofaustin.com/inventory/certified-used-2024-bmw-8-series-840i-gran-coupe-rwd-4d-sedan-wbagv2c00rcp56198/"]],
+ ["https://vehicle-images.carscommerce.inc/cf61-110006460/WBAGV2C05RCP57640/01584897c77f9700b0c5e3c26c828ab9.jpg","https://www.bmwofwesleychapel.com/inventory/certified-used-2024-bmw-8-series-840i-gran-coupe-rwd-gran-coupe-wbagv2c05rcp57640/"],
+ ["https://pictures.dealer.com/s/sonicmomentumbmw/1977/5dff2bc2fb7df4b6c8bdeda5282681f8x.jpg","https://autos-xchange.com/cars/momentum-bmw-houston-wbagv2c05rcp66967"]],
 "2024 BMW 540i":[["https://hips.hearstapps.com/hmg-prod/images/2024-bmw-540i-xdrive-125-6671d99a0623a.jpg","https://www.caranddriver.com/photos/g61160711/2024-bmw-540i-xdrive-test-gallery/"],
  ["https://hips.hearstapps.com/hmg-prod/images/2024-bmw-540i-xdrive-125-6671d99a0623a.jpg?crop=1xw%3A1xh%3Bcenter","https://www.caranddriver.com/photos/g61160711/2024-bmw-540i-xdrive-test-gallery/"],
  ["https://hips.hearstapps.com/hmg-prod/images/2024-bmw-540i-xdrive-123-6671d99d22c80.jpg","https://www.caranddriver.com/photos/g61160711/2024-bmw-540i-xdrive-test-gallery/"],
@@ -497,14 +501,13 @@ const garagePhotos={"2025 Porsche Taycan 4S Plus":[["https://hips.hearstapps.com
  ["https://hips.hearstapps.com/mtg-prod/65bc45de4f84750008abae2a/2019-lexus-lc-500-in-monterey-04.jpg","https://www.motortrend.com/features/2019-lexus-lc500-why-its-special"],
  ["https://hips.hearstapps.com/mtg-prod/65bc45de4f84750008abae2a/2019-lexus-lc-500-in-monterey-04.jpg?format=webp&q=75&w=768&width=768","https://www.motortrend.com/features/2019-lexus-lc500-why-its-special"],
  ["https://blogs-images.forbes.com/jasonfogelson/files/2019/04/2019_Lexus_LC_006_8AFB10FA534738BD28D34853E6F977F1CD9E8BE6-1200x849.jpg","https://www.forbes.com/sites/jasonfogelson/2019/04/26/2019-lexus-lc-500-test-drive-and-review-hello-halo/"]],
-"2027 Lexus ES 350h":[["https://lexus-cms-media.s3.us-east-2.amazonaws.com/wp-content/uploads/2026/08/2027_Lexus_ES_350h_Premium_Cloudburst-Gray_Black_001.jpg","https://pressroom.lexus.com/2027-lexus-es-350h-hybrid-joins-battery-electric-es-350e-es-500e-in-eighth-generation-es-lineup/"],
+"2027 Lexus ES 350h":[["https://maynardsgarage.com/wp-content/uploads/2026/12/1_2027_Lexus_ES_350h_Premium_Cloudburst-Gray_Exterior-2.jpg","https://maynardsgarage.com/2026/12/03/lexus-es-350h-premium-road-test/"],
+ ["https://lexus-cms-media.s3.us-east-2.amazonaws.com/wp-content/uploads/2026/08/2027_Lexus_ES_350h_Premium_Cloudburst-Gray_Black_001.jpg","https://pressroom.lexus.com/2027-lexus-es-350h-hybrid-joins-battery-electric-es-350e-es-500e-in-eighth-generation-es-lineup/"],
  ["https://lexus-cms-media.s3.us-east-2.amazonaws.com/wp-content/uploads/2026/08/2027_Lexus_ES_350h_Premium_Iridium_Palomino_HERO-1500x900.jpg","https://pressroom.lexus.com/2027-lexus-es-350h-hybrid-joins-battery-electric-es-350e-es-500e-in-eighth-generation-es-lineup/"],
- ["https://lexus-cms-media.s3.us-east-2.amazonaws.com/wp-content/uploads/2026/08/2027_Lexus_ES_350h_Premium_Cloudburst-Gray_Black_001-1500x1000.jpg","https://pressroom.lexus.com/2027-lexus-es-350h-hybrid-joins-battery-electric-es-350e-es-500e-in-eighth-generation-es-lineup/"],
- ["https://lexus-cms-media.s3.us-east-2.amazonaws.com/wp-content/uploads/2026/08/2027_Lexus_ES_350h_Premium_Cloudburst-Gray_Black_002.jpg","https://pressroom.lexus.com/2027-lexus-es-350h-hybrid-joins-battery-electric-es-350e-es-500e-in-eighth-generation-es-lineup/"],
- ["https://lexus-cms-media.s3.us-east-2.amazonaws.com/wp-content/uploads/2026/08/2027_Lexus_ES_350h_Premium_Cloudburst-Gray_Black_002-1500x1000.jpg","https://pressroom.lexus.com/2027-lexus-es-350h-hybrid-joins-battery-electric-es-350e-es-500e-in-eighth-generation-es-lineup/"],
- ["https://dam.coxautoinc.com/asset/9219caf2-ec31-47eb-b64e-c4c5559659fd/OG/2027-lexus-es-350h-front-quarter-view.jpg","https://www.kbb.com/car-news/still-fresh-lexus-es-holds-line-on-pricing/"]],
+ ["https://www.carpro.com/hs-fs/hubfs/2027-lexus-es-350h-premium-plus-exterior-hero.jpg?height=563&name=2027-lexus-es-350h-premium-plus-exterior-hero.jpg&width=750","https://www.carpro.com/vehicle-reviews/2027-lexus-es-350h-premium-review"],
+ ["https://www.carpro.com/hs-fs/hubfs/2027-lexus-es-350h-premium-plus-exterior-2.jpg?height=563&name=2027-lexus-es-350h-premium-plus-exterior-2.jpg&width=750","https://www.carpro.com/vehicle-reviews/2027-lexus-es-350h-premium-review"]],
 "2027 Lexus RX 450h+ Premium AWD":[["https://vehicle-images.carscommerce.inc/6301-110004317/JTJCJMGA5V2053835/b3e729ac80c5874234225491543a3757.webp","https://www.tustinlexus.com/inventory/new-2027-lexus-rx-450h-plus-premium-awd-awd-sport-utility-jtjcjmga5v2053835/"],
- ["https://vehicle-images.carscommerce.inc/eb43-110012912/JTJCJMGA5V2056752/e90e05d3f9ba34643ad9a0132c1686d3.webp","https://www.sewelllexus-fortworth.com/inventory/new-2027-lexus-rx-450h-premium-awd-awd-sport-utility-jtjcjmga5v2056752/"]],
+ ["https://pictures.dealer.com/s/soniclexusserramonteddc/0358/5bffc904acd77b4bb6954539a328ae4cx.jpg?impolicy=resize&w=1024","https://www.lexusserramonte.com/new/LEXUS/2027-LEXUS-RX-PLUG-IN-HYBRID-ELECTRIC-VEHICLE-26dc9d34ac18391d9d80ec88644a2c71.htm"]],
 "2027 Lexus NX 450h+ Premium AWD":[],"2022 Chevrolet Corvette C8":[["https://cdn.prod.website-files.com/5b4a3b3971d099f78f362505/697a1f5204cfdcc0196f22f5_front-quarter-driver.webp","https://www.exoticcartrader.com/listing/2022-chevrolet-corvette-260150346"],
  ["https://images.classic.com/vehicles/a8e8142d1f462f3ecc7ba438c58728eafa44ca66.jpg","https://www.classic.com/veh/2022-chevrolet-corvette-stingray-coupe-2lt-z51-1g1yb2d43n5114213-pgN7aoW/"],
  ["https://images.classic.com/vehicles/a8e8142d1f462f3ecc7ba438c58728eafa44ca66.jpg?fit=crop&h=676&w=1200","https://www.classic.com/veh/2022-chevrolet-corvette-stingray-coupe-2lt-z51-1g1yb2d43n5114213-pgN7aoW/"]],
@@ -520,7 +523,7 @@ function photoURL(n){
 function photoLink(n){
  if(personalPhotos.has(n))return '<small>My photo · this browser</small>';
  const source=garagePhotos[n]?.[chosenPhoto.get(n)||0]?.[1];
- return source?'<a class="photo-link" href="'+photoAttr(source)+'" target="_blank" rel="noopener noreferrer">Photo source ↗</a>':'<small>Exact photo unavailable</small>';
+ return source?'<a class="photo-link" href="'+photoAttr(photoURL(n))+'" target="_blank" rel="noopener noreferrer">Full photo ↗</a> <a class="photo-link" href="'+photoAttr(source)+'" target="_blank" rel="noopener noreferrer">Photo source ↗</a>':'<small>Exact photo unavailable</small>';
 }
 function carImage(n,cl='thumb'){
  const url=photoURL(n),id=rowID(n);
